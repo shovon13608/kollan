@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My First Website</title>
+  <style>
+    /* ===== Base Style ===== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+    body {
+      line-height: 1.6;
+    }
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* ===== Navbar ===== */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 2rem;
+      background: #333;
+      color: #fff;
+    }
+    nav .logo {
+      font-size: 1.2rem;
+      font-weight: bold;
+    }
+    nav ul {
+      display: flex;
+      list-style: none;
+    }
+    nav ul li {
+      margin-left: 1rem;
+    }
+    nav ul li a {
+      color: #fff;
+      transition: color 0.3s;
+    }
+    nav ul li a:hover {
+      color: #f39c12;
+    }
+
+    /* ===== Hero ===== */
+    .hero {
+      height: 70vh;
+      background: url('https://picsum.photos/1200/600') no-repeat center/cover;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+      text-align: center;
+    }
+    .hero h1 {
+      font-size: 2.5rem;
+      background: rgba(0,0,0,0.5);
+      padding: 1rem;
+      border-radius: 8px;
+    }
+
+    /* ===== About ===== */
+    .about {
+      padding: 2rem;
+      max-width: 900px;
+      margin: auto;
+    }
+    .about h2 {
+      text-align: center;
+      margin-bottom: 1rem;
+      color: #333;
+    }
+
+    /* ===== Profile ===== */
+    .profile {
+      padding: 2rem;
+      background: #fafafa;
+      text-align: center;
+    }
+    .profile img {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin-bottom: 1rem;
+      border: 3px solid #333;
+    }
+    .profile h2 {
+      margin-bottom: 0.5rem;
+      color: #333;
+    }
+    .profile p {
+      margin: 0.3rem 0;
+      color: #555;
+    }
+
+    /* ===== Contact ===== */
+    .contact {
+      background: #f4f4f4;
+      padding: 2rem;
+    }
+    .contact h2 {
+      text-align: center;
+      margin-bottom: 1rem;
+    }
+    form {
+      max-width: 500px;
+      margin: auto;
+      display: flex;
+      flex-direction: column;
+    }
+    input, textarea, button {
+      margin-bottom: 1rem;
+      padding: 0.8rem;
+      border: 1px solid #ccc;
+      border-radius: 5px;
+      font-size: 1rem;
+    }
+    button {
+      background: #333;
+      color: #fff;
+      cursor: pointer;
+      transition: background 0.3s;
+    }
+    button:hover {
+      background: #f39c12;
+    }
+
+    /* ===== Responsive ===== */
+    @media(max-width: 768px) {
+      nav ul {
+        flex-direction: column;
+        display: none;
+      }
+      nav.active ul {
+        display: flex;
+      }
+      .menu-toggle {
+        display: block;
+        cursor: pointer;
+      }
+    }
+    .menu-toggle {
+      display: none;
+      font-size: 1.5rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav>
+    <div class="logo">MySite</div>
+    <div class="menu-toggle">☰</div>
+    <ul>
+      <li><a href="#hero">Home</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="#profile">Profile</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero" id="hero">
+    <h1>Welcome to My First Website</h1>
+  </section>
+
+  <!-- About -->
+  <section class="about" id="about">
+    <h2>About Me</h2>
+    <p>
+      I am kollan Tikade Kajol, with my hometown in Magura, and I am currently living in Faridpur. I am pursuing my Honours degree in Social Science. I am passionate about learning, exploring new ideas, and building meaningful connections with people. In my free time, I enjoy traveling and discovering new places, which helps me broaden my perspective and gain new experiences. I am eager to grow both personally and professionally, and I look forward to opportunities where I can contribute positively and learn continuously.
+    </p>
+  </section>
+
+  <!-- Profile -->
+  <section class="profile" id="profile">
+    <img src="image/kk.JPG" alt="Profile Picture">
+    <h2>kollan Tikade Kajol</h2>
+    <p>📞 Phone: +8801748292333</p>
+    <p>📧 Email: kollantikaderkajon@gmail.com</p>
+  </section>
+
+  <!-- Contact -->
+  <section class="contact" id="contact">
+    <h2>Contact Me</h2>
+    <form id="contactForm">
+      <input type="text" id="name" placeholder="Your Name">
+      <input type="email" id="email" placeholder="Your Email">
+      <textarea id="message" rows="5" placeholder="Your Message"></textarea>
+      <button type="submit">Send</button>
+    </form>
+  </section>
+
+  <script>
+    // Mobile menu toggle
+    const toggle = document.querySelector('.menu-toggle');
+    const nav = document.querySelector('nav');
+    toggle.addEventListener('click', () => {
+      nav.classList.toggle('active');
+    });
+
+    // Simple form validation
+    document.getElementById('contactForm').addEventListener('submit', function(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const email = document.getElementById('email').value.trim();
+      const message = document.getElementById('message').value.trim();
+
+      if(!name || !email || !message){
+        alert("All fields are required!");
+        return;
+      }
+      alert("Thank you " + name + "! Your message has been sent.");
+      this.reset();
+    });
+  </script>
+  <!-- Footer -->
+  <footer style="background:#333; color:#fff; text-align:center; padding:1rem; margin-top:2rem;">
+    <p>&copy; 2025 MySite. All Rights Reserved.</p>
+    <p>Made with Shovon B</p>
+  </footer>
+
+</body>
+</html>
